@@ -1,111 +1,209 @@
 
-// =================================
-// 1. LIGHT / DARK MODE
-// =================================
+/* ==============================
+   1. SELECT HTML ELEMENTS
+================================ */
 
-// Find the theme button
-const themeToggle = document.getElementById("themeToggle");
+const themeToggle = document.getElementById("theme-toggle");
+const currentDate = document.getElementById("current-date");
+const toast = document.getElementById("toast");
 
-// Check which theme was saved previously
-const savedTheme = localStorage.getItem("websiteTheme");
 
-// Apply the saved theme
+/* ==============================
+   2. DISPLAY CURRENT DATE
+================================ */
+
+const today = new Date();
+
+currentDate.textContent = today.toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+});
+
+
+/* ==============================
+   3. DARK / LIGHT THEME
+================================ */
+
+const savedTheme = localStorage.getItem("socialhub-theme");
+
 if (savedTheme === "dark") {
-    document.body.classList.add("dark-mode");
+    document.body.classList.add("dark-theme");
+    themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
 }
 
-// Update the button icon
-function updateThemeButton() {
+themeToggle.addEventListener("click", () => {
 
-    if (document.body.classList.contains("dark-mode")) {
+    document.body.classList.toggle("dark-theme");
 
-        themeToggle.textContent = "☀️";
-        themeToggle.setAttribute(
-            "aria-label",
-            "Switch to light mode"
-        );
+    const isDark = document.body.classList.contains("dark-theme");
 
-    } else {
+    localStorage.setItem(
+        "socialhub-theme",
+        isDark ? "dark" : "light"
+    );
 
-        themeToggle.textContent = "🌙";
-        themeToggle.setAttribute(
-            "aria-label",
-            "Switch to dark mode"
-        );
-
-    }
-}
-
-// Set the correct icon when the page loads
-updateThemeButton();
-
-// Change theme when button is clicked
-themeToggle.addEventListener("click", function () {
-
-    document.body.classList.toggle("dark-mode");
-
-    // Save the selected theme
-    if (document.body.classList.contains("dark-mode")) {
-
-        localStorage.setItem("websiteTheme", "dark");
-
-    } else {
-
-        localStorage.setItem("websiteTheme", "light");
-
-    }
-
-    updateThemeButton();
+    themeToggle.innerHTML = isDark
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
 
 });
 
-// =================================
-// 2. SHARE WEBSITE BUTTON
-// =================================
 
-const shareButton = document.getElementById("shareButton");
+/* ==============================
+   4. TOAST NOTIFICATION FUNCTION
+================================ */
 
-shareButton.addEventListener("click", async function () {
+let toastTimer;
 
-    const shareData = {
-        title: "SocialHub",
-        text: "Connect with us on all our social media platforms!",
-        url: window.location.href
-    };
+function showToast(message) {
 
-    try {
+    toast.textContent = message;
+    toast.classList.add("show");
 
-        // Open the device's sharing menu when available
-        if (navigator.share) {
+    clearTimeout(toastTimer);
 
-            await navigator.share(shareData);
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2800);
 
-        } else {
+}
 
-            // Otherwise copy the website link
-            await navigator.clipboard.writeText(
-                window.location.href
-            );
 
-            alert("Website link copied successfully!");
+/* ==============================
+   5. CREATE CONTENT BUTTONS
+================================ */
 
-        }
+const createButtons = [
+    document.getElementById("create-post"),
+    document.getElementById("content-create"),
+    document.getElementById("start-content")
+];
 
-    } catch (error) {
+createButtons.forEach(button => {
 
-        // Sharing was cancelled or failed
-        if (error.name !== "AbortError") {
-            alert("Unable to share the link. Please try again.");
-        }
-
-    }
+    button.addEventListener("click", () => {
+        showToast("Content creation workspace is coming soon!");
+    });
 
 });
 
-// =================================
-// 3. AUTOMATIC COPYRIGHT YEAR
-// =================================
 
-const currentYear = document.getElementById("currentYear");
+/* ==============================
+   6. CONNECT SOCIAL ACCOUNT
+================================ */
 
-currentYear.textContent = new Date().getFullYear();
+document.getElementById("connect-account")
+    .addEventListener("click", () => {
+
+        showToast(
+            "Account connection will be available after platform API integration."
+        );
+
+    });
+
+
+/* ==============================
+   7. ACCOUNT MANAGEMENT BUTTONS
+================================ */
+
+const manageButtons = document.querySelectorAll(".manage-button");
+
+manageButtons.forEach(button => {
+
+    if (button.id === "view-schedule") {
+        return;
+    }
+
+    button.addEventListener("click", () => {
+        showToast("Account management is part of the next development phase.");
+    });
+
+});
+
+
+/* ==============================
+   8. SCHEDULE BUTTON
+================================ */
+
+document.getElementById("view-schedule")
+    .addEventListener("click", () => {
+
+        showToast("Full scheduling calendar is coming soon!");
+
+    });
+
+
+/* ==============================
+   9. HELP BUTTON
+================================ */
+
+document.getElementById("help-button")
+    .addEventListener("click", () => {
+
+        showToast(
+            "SocialHub brings your social media workflow together."
+        );
+
+    });
+
+
+/* ==============================
+   10. NOTIFICATION BUTTON
+================================ */
+
+document.querySelector(".notification-button")
+    .addEventListener("click", () => {
+
+        showToast("You're all caught up!");
+
+    });
+
+
+/* ==============================
+   11. SIDEBAR NAVIGATION
+================================ */
+
+const navLinks = document.querySelectorAll(".nav-link");
+
+navLinks.forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        link.classList.add("active");
+
+    });
+
+});
+
+
+/* ==============================
+   12. ANALYTICS PERIOD
+================================ */
+
+document.getElementById("analytics-period")
+    .addEventListener("change", (event) => {
+
+        showToast(
+            "Selected period: " + event.target.value +
+            ". Demo analytics are illustrative."
+        );
+
+    });
+
+
+/* ==============================
+   13. SETTINGS
+================================ */
+
+document.getElementById("settings-link")
+    .addEventListener("click", () => {
+
+        showToast("Workspace settings are coming soon.");
+
+    });
+
